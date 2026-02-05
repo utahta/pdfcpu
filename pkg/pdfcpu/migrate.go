@@ -105,6 +105,9 @@ func migrateAnnots(o types.Object, pageIndRef types.IndirectRef, ctxSrc, ctxDest
 				return nil, err
 			}
 			arr[i] = o
+			if o1 == nil {
+				continue
+			}
 			d = o1.(types.Dict)
 		} else {
 			d = v.(types.Dict)
